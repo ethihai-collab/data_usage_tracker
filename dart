@@ -56,3 +56,44 @@ class _LogScreenState extends State<LogScreen> {
     );
   }
 }
+import 'package:flutter/material.dart';
+import 'package:fl_chart/fl_chart.dart'; // Add this package for charts
+
+class ReportsScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Reports')),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            Text('Weekly Data Usage Trend', style: TextStyle(fontSize: 18)),
+            SizedBox(height: 200, child: LineChart(LineChartData(/* chart config */))),
+            SizedBox(height: 20),
+            Text('Weekly Breakdown', style: TextStyle(fontSize: 18)),
+            SizedBox(height: 200, child: PieChart(PieChartData(/* chart config */))),
+            SizedBox(height: 20),
+            Container(
+              padding: EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.grey[200],
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text('Insight: Your highest usage day this week was Thursday'),
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: 2,
+        items: [
+          BottomNavigationBarItem(icon: Icon(Icons.dashboard), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.edit), label: 'Log'),
+          BottomNavigationBarItem(icon: Icon(Icons.bar_chart), label: 'Reports'),
+          BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'Settings'),
+        ],
+      ),
+    );
+  }
+}
